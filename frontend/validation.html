@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Validation | DataFlow 360</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">D</span>
+            <span>DataFlow <b>360</b></span>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav>
+            <a href="index.html" class="nav-link">▦ Dashboard</a>
+            <a href="validation.html" class="nav-link active">▤ Data Validation</a>
+            <a href="history.html" class="nav-link">▧ Upload History</a>
+            <a href="reports.html" class="nav-link">▥ Reports</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <details class="profile-dropdown">
+                <summary class="profile">
+                    <div class="avatar">A</div>
+                    <div>
+                        <strong>Admin User</strong>
+                        <small>Administrator</small>
+                    </div>
+                </summary>
+
+                <div class="profile-menu-content">
+                    <div class="account-heading">
+                        <strong class="profile-name">Admin User</strong>
+                        <p>Administrator Account</p>
+                    </div>
+                    <hr>
+                    <div class="account-detail">
+                        <span>Account type</span>
+                        <strong class="profile-role">Administrator</strong>
+                    </div>
+                    <div class="account-detail">
+                        <span>Application</span>
+                        <strong>DataFlow 360</strong>
+                    </div>
+                    <hr>
+                    <a href="#" class="logout-link" data-action="logout">↪ Logout</a>
+                </div>
+            </details>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Data Validation</h2>
+                <p>Upload and validate financial transaction records.</p>
+            </div>
+
+            <div class="header-right">
+                <span class="system-status">● System Online</span>
+
+                <details class="header-profile-dropdown">
+                    <summary class="header-profile-trigger" aria-label="Open account menu">
+                        <div class="avatar">A</div>
+                    </summary>
+
+                    <div class="profile-menu-content">
+                        <strong class="profile-name">Admin User</strong>
+                        <p>Administrator Account</p>
+                        <hr>
+                        <div class="account-detail">
+                            <span>Account type</span>
+                            <strong class="profile-role">Administrator</strong>
+                        </div>
+                        <div class="account-detail">
+                            <span>Application</span>
+                            <strong>DataFlow 360</strong>
+                        </div>
+                        <hr>
+                        <a href="#" class="logout-link" data-action="logout">↪ Logout</a>
+                    </div>
+                </details>
+            </div>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon blue">▤</div>
+                <p>Total Records</p>
+                <h2 id="totalRecords">0</h2>
+                <small>Records processed</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">✓</div>
+                <p>Valid Records</p>
+                <h2 id="validRecords">0</h2>
+                <small>Successfully validated</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon red">!</div>
+                <p>Invalid Records</p>
+                <h2 id="invalidRecords">0</h2>
+                <small>Require attention</small>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">⚠</div>
+                <p>Duplicate Records</p>
+                <h2 id="duplicateRecords">0</h2>
+                <small>Duplicate transactions</small>
+            </div>
+        </section>
+
+        <section class="content-card">
+            <div class="section-heading">
+                <div>
+                    <h3>Upload Financial Data</h3>
+                    <p>Select a CSV file for automated validation.</p>
+                </div>
+                <span class="file-label">CSV FILE</span>
+            </div>
+
+            <div class="upload-box" id="uploadBox">
+                <div class="upload-icon">↑</div>
+                <h3>Upload your CSV file</h3>
+                <p>Choose a financial transaction CSV file.</p>
+
+                <input
+                    type="file"
+                    id="csvFile"
+                    accept=".csv,text/csv"
+                    hidden
+                >
+
+                <button
+                    type="button"
+                    class="primary-btn"
+                    id="uploadButton"
+                >
+                    Choose CSV File
+                </button>
+
+                <p class="file-info" id="fileName">
+                    Maximum file size: 5 MB
+                </p>
+            </div>
+        </section>
+
+        <section class="content-card">
+            <div class="section-heading">
+                <div>
+                    <h3>Validation Results</h3>
+                    <p>Review records returned by the Python validation engine.</p>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transactionTable">
+                        <tr>
+                            <td colspan="4">
+                                Upload a CSV file to see validation results.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>© 2026 DataFlow 360. All rights reserved.</footer>
+
+    </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

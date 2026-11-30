@@ -1,0 +1,652 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataFlow 360 | Secure Login</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .login-container {
+            display: grid;
+            grid-template-columns: 52% 48%;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        /* LEFT BRANDING SECTION */
+
+        .brand-panel {
+            background: linear-gradient(145deg, #a90825, #d20d35 65%, #e52b4d);
+            color: #ffffff;
+            padding: 65px 9%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .brand-panel::before,
+        .brand-panel::after {
+            content: "";
+            position: absolute;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .brand-panel::before {
+            width: 520px;
+            height: 520px;
+            right: -260px;
+            top: -180px;
+        }
+
+        .brand-panel::after {
+            width: 400px;
+            height: 400px;
+            left: -230px;
+            bottom: -200px;
+        }
+
+        .brand-content,
+        .brand-top,
+        .brand-footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            font-size: 23px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .logo-icon {
+            width: 43px;
+            height: 43px;
+            border: 2px solid rgba(255,255,255,0.9);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .brand-content {
+            max-width: 570px;
+            margin: auto 0;
+            padding: 55px 0;
+        }
+
+        .brand-tag {
+            display: inline-block;
+            padding: 9px 15px;
+            border: 1px solid rgba(255,255,255,0.3);
+            background: rgba(255,255,255,0.09);
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            margin-bottom: 28px;
+        }
+
+        .brand-content h1 {
+            font-size: clamp(35px, 4vw, 53px);
+            line-height: 1.18;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
+
+        .brand-content h1 span {
+            color: #ffdce3;
+        }
+
+        .brand-content p {
+            color: #ffe8ec;
+            font-size: 16px;
+            line-height: 1.9;
+            max-width: 470px;
+        }
+
+        .brand-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 17px;
+            margin-top: 42px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 13px;
+            color: #ffffff;
+        }
+
+        .feature-icon {
+            width: 30px;
+            height: 30px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-footer {
+            color: rgba(255,255,255,0.75);
+            font-size: 12px;
+        }
+
+        /* RIGHT LOGIN SECTION */
+
+        .form-panel {
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 55px 12%;
+        }
+
+        .login-content {
+            width: 100%;
+            max-width: 430px;
+        }
+
+        .login-heading {
+            margin-bottom: 40px;
+        }
+
+        .login-heading .welcome-label {
+            color: #c8102e;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.6px;
+            margin-bottom: 14px;
+        }
+
+        .login-heading h2 {
+            color: #202938;
+            font-size: 34px;
+            margin-bottom: 12px;
+        }
+
+        .login-heading p {
+            color: #7b8494;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 650;
+            color: #303847;
+            margin-bottom: 10px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-group input {
+            width: 100%;
+            height: 54px;
+            padding: 0 16px;
+            border: 1px solid #e1e4eb;
+            border-radius: 8px;
+            background: #fafbfc;
+            outline: none;
+            font-size: 14px;
+            color: #202938;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus {
+            background: #ffffff;
+            border-color: #c8102e;
+            box-shadow: 0 0 0 4px rgba(200,16,46,0.07);
+        }
+
+        .password-input {
+            padding-right: 75px !important;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #c8102e;
+            font-weight: 650;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .login-button {
+            width: 100%;
+            height: 54px;
+            background: #c8102e;
+            border: none;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: 0.2s;
+        }
+
+        .login-button:hover {
+            background: #a30d25;
+            box-shadow: 0 6px 18px rgba(200,16,46,0.2);
+        }
+
+        .login-button:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .message {
+            display: none;
+            margin-top: 18px;
+            padding: 13px;
+            border-radius: 7px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .message.error {
+            display: block;
+            color: #a40018;
+            background: #fff0f2;
+            border: 1px solid #ffd0d7;
+        }
+
+        .message.success {
+            display: block;
+            color: #176b38;
+            background: #edfff3;
+            border: 1px solid #c5efd3;
+        }
+
+        .security-note {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-top: 35px;
+            padding-top: 20px;
+            border-top: 1px solid #edf0f4;
+            color: #8a93a1;
+            font-size: 12px;
+        }
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 900px) {
+            .login-container {
+                grid-template-columns: 45% 55%;
+            }
+
+            .brand-panel {
+                padding: 45px 7%;
+            }
+
+            .form-panel {
+                padding: 45px 8%;
+            }
+
+            .brand-content h1 {
+                font-size: 36px;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .login-container {
+                grid-template-columns: 1fr;
+            }
+
+            .brand-panel {
+                min-height: 270px;
+                padding: 30px;
+            }
+
+            .brand-content {
+                padding: 35px 0;
+            }
+
+            .brand-content h1 {
+                font-size: 32px;
+            }
+
+            .brand-content p {
+                font-size: 14px;
+            }
+
+            .brand-features {
+                display: none;
+            }
+
+            .brand-footer {
+                margin-top: 10px;
+            }
+
+            .form-panel {
+                padding: 45px 28px;
+            }
+
+            .login-heading h2 {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <!-- LEFT BRANDING -->
+
+    <section class="brand-panel">
+
+        <div class="brand-top">
+            <div class="brand-logo">
+                <div class="logo-icon">D</div>
+                <span>DataFlow 360</span>
+            </div>
+        </div>
+
+        <div class="brand-content">
+
+            <span class="brand-tag">FINANCIAL DATA MANAGEMENT</span>
+
+            <h1>
+                Smarter Data.<br>
+                <span>Better Decisions.</span>
+            </h1>
+
+            <p>
+                A centralized financial data validation platform
+                designed to streamline transaction processing,
+                improve data accuracy and simplify reporting.
+            </p>
+
+            <div class="brand-features">
+
+                <div class="feature">
+                    <span class="feature-icon">✓</span>
+                    <span>Data Validation</span>
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">▤</span>
+                    <span>Transaction Monitoring</span>
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">▥</span>
+                    <span>Financial Reporting</span>
+                </div>
+
+                <div class="feature">
+                    <span class="feature-icon">◈</span>
+                    <span>Data Analytics</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="brand-footer">
+            © 2026 DataFlow 360. All rights reserved.
+        </div>
+
+    </section>
+
+
+    <!-- RIGHT LOGIN FORM -->
+
+    <section class="form-panel">
+
+        <div class="login-content">
+
+            <div class="login-heading">
+
+                <p class="welcome-label">Secure Employee Access</p>
+
+                <h2>Welcome Back</h2>
+
+                <p>
+                    Please enter your employee credentials
+                    to access your DataFlow 360 workspace.
+                </p>
+
+            </div>
+
+
+            <form id="loginForm" autocomplete="off">
+
+                <div class="form-group">
+
+                    <label for="employeeId">Employee ID</label>
+
+                    <input
+                        type="text"
+                        id="employeeId"
+                        name="employeeId"
+                        placeholder="Enter your Employee ID"
+                        autocomplete="off"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="password">Password</label>
+
+                    <div class="input-wrapper">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="password-input"
+                            placeholder="Enter your password"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            id="togglePassword"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="login-button"
+                    id="loginButton"
+                >
+                    Sign In to DataFlow 360
+                </button>
+
+                <div id="message" class="message" role="alert"></div>
+
+            </form>
+
+
+            <div class="security-note">
+                <span>◈</span>
+                <span>Authorized employee access only</span>
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+
+const API_BASE_URL = "http://127.0.0.1:5000";
+
+const loginForm = document.getElementById("loginForm");
+const employeeIdInput = document.getElementById("employeeId");
+const passwordInput = document.getElementById("password");
+const loginButton = document.getElementById("loginButton");
+const message = document.getElementById("message");
+const togglePassword = document.getElementById("togglePassword");
+
+
+togglePassword.addEventListener("click", function () {
+
+    const show = passwordInput.type === "password";
+
+    passwordInput.type = show ? "text" : "password";
+
+    togglePassword.textContent = show ? "Hide" : "Show";
+
+});
+
+
+function showMessage(text, type) {
+
+    message.textContent = text;
+
+    message.className = "message " + type;
+
+}
+
+
+loginForm.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    const employee_id = employeeIdInput.value.trim().toUpperCase();
+
+    const password = passwordInput.value;
+
+    if (!employee_id || !password) {
+
+        showMessage("Please enter your Employee ID and password.", "error");
+
+        return;
+
+    }
+
+    loginButton.disabled = true;
+
+    loginButton.textContent = "Signing In...";
+
+    message.className = "message";
+
+
+    try {
+
+        const response = await fetch(API_BASE_URL + "/login", {
+
+            method: "POST",
+
+            credentials: "include",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                employee_id: employee_id,
+                password: password
+            })
+
+        });
+
+
+        const data = await response.json();
+
+
+        if (!response.ok || !data.success || !data.user) {
+
+            showMessage(
+                data.message || data.error || "Invalid Employee ID or password.",
+                "error"
+            );
+
+            return;
+
+        }
+
+
+        sessionStorage.setItem(
+            "dataFlowUser",
+            JSON.stringify(data.user)
+        );
+
+
+        showMessage(
+            "Login successful. Opening dashboard...",
+            "success"
+        );
+
+
+        window.location.replace("index.html");
+
+
+    } catch (error) {
+
+        console.error("Login error:", error);
+
+        showMessage(
+            "Cannot connect to Flask. Please check that the backend is running.",
+            "error"
+        );
+
+    } finally {
+
+        loginButton.disabled = false;
+
+        loginButton.textContent = "Sign In to DataFlow 360";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

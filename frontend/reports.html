@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports | DataFlow 360</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .report-summary {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .report-stat {
+            background: white;
+            border: 1px solid #E7EAF0;
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 5px 20px rgba(24,39,75,0.05);
+        }
+
+        .report-stat p {
+            color: #7B8494;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .report-stat h2 {
+            margin: 0;
+        }
+
+        .report-panel {
+            background: white;
+            border: 1px solid #E7EAF0;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(24,39,75,0.05);
+        }
+
+        .report-panel p {
+            color: #666;
+            line-height: 1.7;
+            margin-top: 10px;
+        }
+
+        .report-button {
+            display: inline-block;
+            background: #C8102E;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            padding: 12px 20px;
+            font-weight: bold;
+            cursor: pointer;
+            text-decoration: none;
+            margin-top: 15px;
+            margin-right: 8px;
+        }
+
+        .report-button:hover {
+            background: #A30D25;
+        }
+
+        .report-note {
+            background: #FFF5F6;
+            border-left: 4px solid #C8102E;
+            padding: 13px;
+            color: #555;
+            margin-top: 15px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 900px) {
+            .report-summary {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 500px) {
+            .report-summary {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">D</span>
+            <span>DataFlow <b>360</b></span>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav>
+            <a href="index.html" class="nav-link">▦ Dashboard</a>
+            <a href="validation.html" class="nav-link">▤ Data Validation</a>
+            <a href="history.html" class="nav-link">▧ Upload History</a>
+            <a href="reports.html" class="nav-link active">▥ Reports</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <details class="profile-dropdown">
+                <summary class="profile">
+                    <div class="avatar">A</div>
+                    <div>
+                        <strong>Admin User</strong>
+                        <small>Administrator</small>
+                    </div>
+                </summary>
+
+                <div class="profile-menu-content">
+                    <div class="account-heading">
+                        <strong class="profile-name">Admin User</strong>
+                        <p>Administrator Account</p>
+                    </div>
+                    <hr>
+                    <div class="account-detail">
+                        <span>Account type</span>
+                        <strong class="profile-role">Administrator</strong>
+                    </div>
+                    <div class="account-detail">
+                        <span>Application</span>
+                        <strong>DataFlow 360</strong>
+                    </div>
+                    <hr>
+                    <a href="#" class="logout-link" data-action="logout">↪ Logout</a>
+                </div>
+            </details>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Reports</h2>
+                <p>Financial data validation and processing reports.</p>
+            </div>
+
+            <div class="header-right">
+                <span class="system-status">● System Online</span>
+
+                <details class="header-profile-dropdown">
+                    <summary class="header-profile-trigger" aria-label="Open account menu">
+                        <div class="avatar">A</div>
+                    </summary>
+
+                    <div class="profile-menu-content">
+                        <strong class="profile-name">Admin User</strong>
+                        <p>Administrator Account</p>
+                        <hr>
+                        <div class="account-detail">
+                            <span>Account type</span>
+                            <strong class="profile-role">Administrator</strong>
+                        </div>
+                        <div class="account-detail">
+                            <span>Application</span>
+                            <strong>DataFlow 360</strong>
+                        </div>
+                        <hr>
+                        <a href="#" class="logout-link" data-action="logout">↪ Logout</a>
+                    </div>
+                </details>
+            </div>
+        </header>
+
+        <section class="report-summary">
+            <div class="report-stat">
+                <p>Total Records</p>
+                <h2 id="reportTotal">0</h2>
+            </div>
+
+            <div class="report-stat">
+                <p>Valid Records</p>
+                <h2 id="reportValid">0</h2>
+            </div>
+
+            <div class="report-stat">
+                <p>Invalid Records</p>
+                <h2 id="reportInvalid">0</h2>
+            </div>
+
+            <div class="report-stat">
+                <p>Duplicate Records</p>
+                <h2 id="reportDuplicates">0</h2>
+            </div>
+        </section>
+
+        <section class="report-panel">
+            <h3>Data Validation Report</h3>
+
+            <p>
+                Review the results of your financial transaction validation.
+                This report includes record counts and validation outcomes.
+            </p>
+
+            <div class="report-note" id="reportMessage">
+                No validation report is available yet. Please validate a CSV
+                file before generating a report.
+            </div>
+
+            <button class="report-button" id="downloadReport">
+                Download Validation Report
+            </button>
+
+            <a href="validation.html" class="report-button">
+                Go to Data Validation
+            </a>
+        </section>
+
+        <section class="report-panel">
+            <h3>Report Information</h3>
+            <p><strong>Project:</strong> DataFlow 360</p>
+            <p><strong>Report Type:</strong> Financial Data Validation</p>
+            <p><strong>Validation Engine:</strong> Python, Flask and Pandas</p>
+            <p><strong>Output Format:</strong> Text Report (.txt)</p>
+        </section>
+
+        <footer>© 2026 DataFlow 360. All rights reserved.</footer>
+
+    </main>
+</div>
+
+<script src="app.js"></script>
+
+<script>
+(function () {
+    let savedReport = null;
+
+    try {
+        savedReport = JSON.parse(
+            localStorage.getItem("dataFlowLatestReport") || "null"
+        );
+    } catch (error) {
+        console.error("Could not load validation report:", error);
+    }
+
+    if (savedReport) {
+        document.getElementById("reportTotal").textContent =
+            Number(savedReport.total_records || 0).toLocaleString("en-IN");
+
+        document.getElementById("reportValid").textContent =
+            Number(savedReport.valid_records || 0).toLocaleString("en-IN");
+
+        document.getElementById("reportInvalid").textContent =
+            Number(savedReport.invalid_records || 0).toLocaleString("en-IN");
+
+        document.getElementById("reportDuplicates").textContent =
+            Number(savedReport.duplicate_records || 0).toLocaleString("en-IN");
+
+        document.getElementById("reportMessage").textContent =
+            "Latest report: " + (savedReport.file_name || "Unknown file") +
+            " | Generated: " + (savedReport.uploaded_at || "Not available");
+    }
+
+    document.getElementById("downloadReport").addEventListener(
+        "click",
+        function () {
+            if (!savedReport) {
+                alert("Please validate a CSV file first.");
+                return;
+            }
+
+            const reportText = [
+                "DATAFLOW 360 - VALIDATION REPORT",
+                "================================",
+                "",
+                "File Name: " + (savedReport.file_name || "Unknown"),
+                "Generated: " + (savedReport.uploaded_at || "Not available"),
+                "",
+                "Total Records: " + (savedReport.total_records || 0),
+                "Valid Records: " + (savedReport.valid_records || 0),
+                "Invalid Records: " + (savedReport.invalid_records || 0),
+                "Duplicate Records: " + (savedReport.duplicate_records || 0),
+                "",
+                "Report generated by DataFlow 360."
+            ].join("\n");
+
+            const blob = new Blob([reportText], {
+                type: "text/plain;charset=utf-8"
+            });
+
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+
+            link.href = url;
+            link.download = "DataFlow360_Validation_Report.txt";
+
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            setTimeout(function () {
+                URL.revokeObjectURL(url);
+            }, 1000);
+        }
+    );
+})();
+</script>
+
+</body>
+</html>

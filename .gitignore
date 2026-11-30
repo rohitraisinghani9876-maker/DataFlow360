@@ -1,0 +1,23 @@
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Database backups and local database files
+*.sql
+*.sqlite
+*.db
+*.bak
+
+# Logs and system files
+*.log
+.DS_Store
+Thumbs.db
+

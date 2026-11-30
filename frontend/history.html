@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload History | DataFlow 360</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .history-summary {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        .history-summary-card {
+            background: white;
+            border: 1px solid #E7EAF0;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(24,39,75,0.05);
+        }
+
+        .history-summary-card p {
+            color: #7B8494;
+            margin-bottom: 8px;
+            font-size: 13px;
+        }
+
+        .history-summary-card h2 {
+            margin: 0;
+            color: #202938;
+        }
+
+        .history-empty {
+            text-align: center;
+            padding: 35px 15px;
+            color: #7B8494;
+        }
+
+        .history-action {
+            color: #C8102E;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 700px) {
+            .history-summary {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">D</span>
+            <span>DataFlow <b>360</b></span>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+
+        <nav>
+            <a href="index.html" class="nav-link">▦ Dashboard</a>
+            <a href="validation.html" class="nav-link">▤ Data Validation</a>
+            <a href="history.html" class="nav-link active">▧ Upload History</a>
+            <a href="reports.html" class="nav-link">▥ Reports</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <details class="profile-dropdown">
+                <summary class="profile">
+                    <div class="avatar">A</div>
+                    <div>
+                        <strong>Admin User</strong>
+                        <small>Administrator</small>
+                    </div>
+                </summary>
+
+                <div class="profile-menu-content">
+                    <div class="account-heading">
+                        <strong class="profile-name">Admin User</strong>
+                        <p>Administrator Account</p>
+                    </div>
+                    <hr>
+                    <div class="account-detail">
+                        <span>Account type</span>
+                        <strong class="profile-role">Administrator</strong>
+                    </div>
+                    <div class="account-detail">
+                        <span>Application</span>
+                        <strong>DataFlow 360</strong>
+                    </div>
+                    <hr>
+                    <a href="#" class="logout-link" data-action="logout">↪ Logout</a>
+                </div>
+            </details>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Upload History</h2>
+                <p>Track previously processed financial data files.</p>
+            </div>
+
+            <div class="header-right">
+                <span class="system-status">● System Online</span>
+
+                <details class="header-profile-dropdown">
+                    <summary class="header-profile-trigger" aria-label="Open account menu">
+                        <div class="avatar">A</div>
+                    </summary>
+
+                    <div class="profile-menu-content">
+                        <strong class="profile-name">Admin User</strong>
+                        <p>Administrator Account</p>
+                        <hr>
+                        <div class="account-detail">
+                            <span>Account type</span>
+                            <strong class="profile-role">Administrator</strong>
+                        </div>
+                        <div class="account-detail">
+                            <span>Application</span>
+                            <strong>DataFlow 360</strong>
+                        </div>
+                        <hr>
+                        <a href="#" class="logout-link" data-action="logout">↪ Logout</a>
+                    </div>
+                </details>
+            </div>
+        </header>
+
+        <section class="history-summary">
+            <div class="history-summary-card">
+                <p>Total Uploads</p>
+                <h2 id="historyTotalUploads">0</h2>
+            </div>
+
+            <div class="history-summary-card">
+                <p>Total Records Processed</p>
+                <h2 id="historyTotalRecords">0</h2>
+            </div>
+
+            <div class="history-summary-card">
+                <p>Successful Validations</p>
+                <h2 id="historySuccessful">0</h2>
+            </div>
+        </section>
+
+        <section class="content-card">
+            <div class="section-heading">
+                <div>
+                    <h3>Previous Uploads</h3>
+                    <p>Review your CSV validation activity.</p>
+                </div>
+
+                <a href="validation.html" class="history-action">
+                    + Upload New CSV
+                </a>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>File Name</th>
+                            <th>Date & Time</th>
+                            <th>Total Records</th>
+                            <th>Valid</th>
+                            <th>Invalid</th>
+                            <th>Duplicates</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyTable">
+                        <tr>
+                            <td colspan="7" class="history-empty">
+                                No upload history available yet.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>© 2026 DataFlow 360. All rights reserved.</footer>
+
+    </main>
+</div>
+
+<script src="app.js"></script>
+
+<script>
+(function () {
+    const historyTable = document.getElementById("historyTable");
+
+    let historyData = [];
+
+    try {
+        const storedData = JSON.parse(
+            localStorage.getItem("dataFlowHistory") || "[]"
+        );
+
+        historyData = Array.isArray(storedData) ? storedData : [];
+    } catch (error) {
+        console.error("Could not load upload history:", error);
+    }
+
+    let totalRecords = 0;
+    let successfulUploads = 0;
+
+    historyData.forEach(function (item) {
+        totalRecords += Number(item.total_records || 0);
+
+        if (Number(item.invalid_records || 0) === 0) {
+            successfulUploads++;
+        }
+    });
+
+    document.getElementById("historyTotalUploads").textContent =
+        historyData.length.toLocaleString("en-IN");
+
+    document.getElementById("historyTotalRecords").textContent =
+        totalRecords.toLocaleString("en-IN");
+
+    document.getElementById("historySuccessful").textContent =
+        successfulUploads.toLocaleString("en-IN");
+
+    if (historyData.length > 0) {
+        historyTable.innerHTML = "";
+
+        historyData.forEach(function (item) {
+            const row = document.createElement("tr");
+
+            const values = [
+                item.file_name || "Unknown file",
+                item.uploaded_at || "Not available",
+                item.total_records || 0,
+                item.valid_records || 0,
+                item.invalid_records || 0,
+                item.duplicate_records || 0
+            ];
+
+            values.forEach(function (value) {
+                const cell = document.createElement("td");
+                cell.textContent = value;
+                row.appendChild(cell);
+            });
+
+            const statusCell = document.createElement("td");
+            const badge = document.createElement("span");
+
+            badge.textContent = "Completed";
+            badge.className = "status valid";
+
+            statusCell.appendChild(badge);
+            row.appendChild(statusCell);
+
+            historyTable.appendChild(row);
+        });
+    }
+})();
+</script>
+
+</body>
+</html>
