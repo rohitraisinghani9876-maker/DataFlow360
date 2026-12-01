@@ -1,16 +1,30 @@
 
-from flask import Flask, request, jsonify, session
-from flask_cors import CORS
-from functools import wraps
-from werkzeug.security import check_password_hash
-from mysql.connector import Error
-import pandas as pd
 import os
+from functools import wraps
 
-from db_config import get_db_connection
+import pandas as pd
+from flask import Flask, request, jsonify, session, redirect
+from flask_cors import CORS
+from mysql.connector import Error
+from werkzeug.security import check_password_hash
+
+try:
+    from .db_config import get_db_connection
+except ImportError:
+    from db_config import get_db_connection
 
 
-app = Flask(__name__)
+# Serve the existing frontend folder through Flask
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+FRONTEND_DIR = os.path.abspath(
+    os.path.join(BASE_DIR, "..", "frontend")
+)
+
+app = Flask(
+    __name__,
+    static_folder=FRONTEND_DIR,
+    static_url_path=""
+)
 
 app.config.update(
     SECRET_KEY=os.environ.get(
@@ -20,11 +34,16 @@ app.config.update(
     SESSION_COOKIE_NAME="dataflow_session",
     SESSION_COOKIE_HTTPONLY=True,
     SESSION_COOKIE_SAMESITE="Lax",
-    SESSION_COOKIE_SECURE=False,
+    SESSION_COOKIE_SECURE=bool(
+        os.environ.get("RAILWAY_ENVIRONMENT")
+        or os.environ.get("RAILWAY_PUBLIC_DOMAIN")
+    ),
     PERMANENT_SESSION_LIFETIME=60 * 60 * 8,
     MAX_CONTENT_LENGTH=6 * 1024 * 1024
 )
 
+# Same-origin deployment does not require CORS.
+# Keep local development support.
 CORS(
     app,
     origins=[
@@ -40,6 +59,12 @@ def security_headers(response):
     response.headers["Cache-Control"] = "no-store"
     response.headers["Pragma"] = "no-cache"
     return response
+
+
+# Open the login page when someone visits the public URL
+@app.route("/", methods=["GET"])
+def home():
+    return redirect("/login.html")
 
 
 # Authentication decorator
@@ -58,9 +83,9 @@ def login_required(function):
     return wrapper
 
 
-# Home API
-@app.route("/", methods=["GET"])
-def home():
+# API health check
+@app.route("/api/health", methods=["GET"])
+def health():
     return jsonify({
         "success": True,
         "message": "DataFlow 360 API is running!",
@@ -389,11 +414,9 @@ def file_too_large(error):
     }), 413
 
 
-
 if __name__ == "__main__":
     app.run(
-        host="127.0.0.1",
+        host="0.0.0.0",
         port=int(os.environ.get("PORT", 5000)),
         debug=False
     )
-
